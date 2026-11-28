@@ -65,8 +65,7 @@ dht11 DHT11;                         // declare DHT11 to be of class dht11
 
 
 // Global Variable Section
-long decoded_value;         // decoded value from IR Remote
-decode_results results;     // Create a decoding results class object
+unsigned long long decoded_value;         // decoded value from IR Remote
 int SELECTOR=0;               // Used to SELECT which Alarm Action to take
 int count;                    // variable used for 4 dig display count down
 int motion_detected=0;        // used for PIR motion Detector       
@@ -92,7 +91,7 @@ void setup()
 {
   Serial.begin(9600);       // Initialize the serial port and set the baud rate to 9600
   //irrecv.enableIRIn();      // Start the receiver
-  IrReceiver.begin(IR_RECEIVE_PIN, ENABLE_LED_FEEDBACK);
+  IrReceiver.begin(IR_RECEIVE_PIN);
   Wire.begin(SDA, SCL);              // attach to the IIC pin
   // set RGB LEDS to OUTPUT
   pinMode(RED_LED, OUTPUT);  
